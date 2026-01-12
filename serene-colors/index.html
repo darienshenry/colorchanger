@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serene Colors</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body, html, #root {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body { background-color: #030712; }
+        }
+
+        /* High-radius blur and large sizing to prevent banding */
+        .blob {
+            position: absolute;
+            width: 110vmax;
+            height: 110vmax;
+            filter: blur(140px); /* Slightly reduced blur to keep colors more vibrant */
+            border-radius: 50%;
+            opacity: 0.75; /* Increased opacity for brightness */
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        /* Faster, fluid amorphous animations */
+        @keyframes float1 {
+            0% { transform: translate(-25%, -25%) rotate(0deg) scale(1); }
+            33% { transform: translate(20%, 15%) rotate(120deg) scale(1.1); }
+            66% { transform: translate(-15%, 25%) rotate(240deg) scale(0.9); }
+            100% { transform: translate(-25%, -25%) rotate(360deg) scale(1); }
+        }
+        @keyframes float2 {
+            0% { transform: translate(25%, 25%) rotate(0deg) scale(1.1); }
+            33% { transform: translate(-25%, -15%) rotate(-120deg) scale(0.95); }
+            66% { transform: translate(20%, -30%) rotate(-240deg) scale(1.05); }
+            100% { transform: translate(25%, 25%) rotate(-360deg) scale(1.1); }
+        }
+        @keyframes float3 {
+            0% { transform: translate(5%, -35%) rotate(0deg) scale(1); }
+            50% { transform: translate(20%, 20%) rotate(180deg) scale(1.2); }
+            100% { transform: translate(5%, -35%) rotate(360deg) scale(1); }
+        }
+
+        /* Light Mode Colors - More luminous, saturated pastels */
+        .blob-1 { background: #ccfbf1; top: -35%; left: -35%; animation: float1 16s ease-in-out infinite; } /* teal-100 */
+        .blob-2 { background: #ffe4e6; bottom: -35%; right: -35%; animation: float2 20s ease-in-out infinite; } /* rose-100 */
+        .blob-3 { background: #e0e7ff; top: 5%; right: -25%; animation: float3 18s ease-in-out infinite; } /* indigo-100 */
+        .blob-4 { background: #f3e8ff; bottom: -15%; left: -25%; animation: float1 22s ease-in-out infinite; opacity: 0.5; } /* purple-100 */
+
+        /* Dark Mode Colors - More "glowy" tones */
+        @media (prefers-color-scheme: dark) {
+            .blob-1 { background: #312e81; opacity: 0.8; }
+            .blob-2 { background: #4c1d95; opacity: 0.7; }
+            .blob-3 { background: #1e3a8a; opacity: 0.8; }
+            .blob-4 { background: #115e59; opacity: 0.6; }
+        }
+
+        /* Grain Noise - Masking banding */
+        .grain {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.05; /* Subtle noise */
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <svg style="display:none">
+        <filter id="noiseFilter">
+            <feTurbulence 
+                type="fractalNoise" 
+                baseFrequency="0.75" 
+                numOctaves="3" 
+                stitchTiles="stitch" />
+        </filter>
+    </svg>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
